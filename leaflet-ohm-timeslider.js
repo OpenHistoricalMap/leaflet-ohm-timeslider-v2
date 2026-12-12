@@ -680,15 +680,7 @@ L.Control.OHMTimeSlider = L.Control.extend({
                 newfilters.splice(1, 0, osmfilteringclause);
                 // console.debug([ `OHMTimeSlider: _addDateFiltersToVectorLayers() AllFilter ${layer.id}`, oldfilters, newfilters ]);
             }
-            else if (oldfilters[0] === 'any') {  // any clause; wrap theirs into a giant clause, prepend ours with an all
-                newfilters = [
-                    "all",
-                    osmfilteringclause,
-                    [ oldfilters ],
-                ];
-                // console.debug([ `OHMTimeSlider: _addDateFiltersToVectorLayers() AnyFilter ${layer.id}`, oldfilters, newfilters ]);
-            }
-            else if (Array.isArray(oldfilters)) {  // an array forming a single, simple-style filtering clause; rewrap as an "all"
+            else if (Array.isArray(oldfilters)) {  // keep the original expression intact, including an "any" group
                 newfilters = [
                     "all",
                     osmfilteringclause,
